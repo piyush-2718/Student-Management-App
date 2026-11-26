@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All User</title>
+</head>
+
+<style>
+    table, th, td {
+        border: 1px solid black;
+        padding: 8px;
+    }
+</style>
+
+<body>
+
+    <h2>All Users</h2>
+
+    <!-- Add New User Button -->
+    <a href="/user/new">
+        <button>Add New User</button>
+    </a>
+
+    <br><br>
+
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Email</th>
+            <th>Username</th>
+            <th>Actions</th>
+        </tr>
+
+        <% for (user of result) { %>
+            <tr>
+                <td><%= user.id %></td>
+                <td><%= user.email %></td>
+                <td><%= user.username %></td>
+
+                <td>
+                    <!-- Edit Button -->
+                    <form method="GET" action="/user/<%= user.id %>/edit">
+                        <button type="submit">Edit Username</button>
+                    </form>
+
+                    <!-- Delete Button -->
+                    <form method="POST"
+                          action="/user/<%= user.id %>?_method=DELETE"
+                          onsubmit="return confirm('Are you sure you want to delete this user?');">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+
+    </table>
+
+</body>
+</html>
